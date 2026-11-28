@@ -34,6 +34,7 @@ out vec4 vertexColor;
 out vec2 texCoord0;
 
 out float applyColor;
+flat out int betterhudElement;
 
 bool range(float t, float m1, float m2) {
     return t >= m1 && t <= m2;
@@ -68,6 +69,7 @@ float fogDistance(vec3 pos, int shape) {
 #GenerateOtherDefinedMethod
 
 void main() {
+    betterhudElement = 0;
     vec3 pos = Position;
     vec2 ui = ceil(2 / vec2(ProjMat[0][0], -ProjMat[1][1]));
     vec2 uiScreen = ui / ScreenSize;
@@ -80,6 +82,7 @@ void main() {
         if (((bit >> MAX_BIT) & 1) == 1) {
 
             int id = bit - (1 << MAX_BIT);
+            betterhudElement = 1;
 
             pos.x -= 0.5 * ui.x;
             pos.y -= (bit << HEIGHT_BIT) + ADD_OFFSET + DEFAULT_OFFSET;

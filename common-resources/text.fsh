@@ -20,6 +20,7 @@ uniform sampler2D Sampler0;
 
 in vec4 vertexColor;
 in vec2 texCoord0;
+flat in int betterhudElement;
 
 out vec4 fragColor;
 
@@ -31,7 +32,7 @@ void main() {
 
     #GenerateOtherMainMethod
 
-    if (color.a < 0.1) {
+    if (color.a < (betterhudElement == 1 ? 0.001 : 0.1)) {
         discard;
     }
 #if SHADER_VERSION >= 3
