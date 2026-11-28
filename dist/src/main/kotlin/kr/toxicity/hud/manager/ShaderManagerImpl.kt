@@ -173,7 +173,12 @@ object ShaderManagerImpl : BetterHudManager, ShaderManager {
     private fun loadShaders(overlay: PackOverlay): List<Pair<String, ByteArray>> {
         constants["SHADER_VERSION"] = overlay.ordinal.toString()
         val shaders = ShaderType.entries.map {
-            it to it.lines()
+            val lines = if (overlay == PackOverlay.V1_21_11) {
+                requireNotNull(BOOTSTRAP.resource(it.fileName)) {
+                    "Missing bundled shader template: ${it.fileName}"
+                }.bufferedReader(Charsets.UTF_8).use { reader -> reader.readLines() }
+            } else it.lines()
+            it to lines
         }
         return shaders.map { (key, args) ->
             val tagSupplier = (tagSupplierMap[key] ?: EMPTY_SUPPLIER).get()

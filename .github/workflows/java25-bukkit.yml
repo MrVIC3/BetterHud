@@ -1,0 +1,25 @@
+name: Java 25 Bukkit fork
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/1.21.11-shaders-java25]
+concurrency:
+  group: java25-bukkit
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  bukkit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: chmod +x gradlew
+      - run: ./gradlew :bootstrap:bukkit:shadowJar --no-daemon --max-workers=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BetterHud-2.0.0-Java25-fixed
+          path: bootstrap/bukkit/build/libs/*.jar
